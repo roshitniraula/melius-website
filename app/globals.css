@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── MELIUS Brand Colors ────────────────────────────────────────────────────
+ * To update colors, change the hex values here only.
+ * This generates classes: bg-maroon, text-maroon, bg-cream, text-cream, etc.
+ * ─────────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-maroon: #5E0D1C;
+  --color-cream: #F0E9E1;
+  --color-chalk: #FEFEFE;
+  --color-ink: #000000;
 }
+
+/* ─── FONTS ──────────────────────────────────────────────────────────────────
+ * Display font: Cormorant Garamond (Google Fonts) — stand-in for TAN Pearl.
+ *
+ * TO SWITCH TO TAN PEARL (the official Melius display font):
+ *   1. Purchase TAN Pearl from tantypelab.com
+ *   2. Place TAN-Pearl.woff2 in /public/fonts/
+ *   3. Uncomment the @font-face block below
+ *   4. In app/layout.tsx, remove the Cormorant_Garamond import + variable
+ *   5. Change `var(--font-cormorant)` below to `'TAN Pearl'`
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* @font-face {
+  font-family: 'TAN Pearl';
+  src: url('/fonts/TAN-Pearl.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+} */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ─────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F0E9E1;
+  color: #000000;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
