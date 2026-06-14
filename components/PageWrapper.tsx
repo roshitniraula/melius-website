@@ -5,14 +5,15 @@ import { motion } from "framer-motion"
 import Loader from "./Loader"
 
 export default function PageWrapper({ children }: { children: React.ReactNode }) {
-  // Show loader only once per session
   const [loading, setLoading] = useState(true)
+  // mounted guard prevents a flash: on the server we don't know if sessionStorage
+  // has the flag, so we render children hidden until the client check runs.
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     setMounted(true)
-    const alreadyLoaded = sessionStorage.getItem("melius-loaded")
-    if (alreadyLoaded) {
+    // Loader only plays once per browser session (tab close resets it).
+    if (sessionStorage.getItem("melius-loaded")) {
       setLoading(false)
     }
   }, [])
@@ -23,7 +24,6 @@ export default function PageWrapper({ children }: { children: React.ReactNode })
   }
 
   if (!mounted) {
-    // Prevent flash — render nothing until we know if loader is needed
     return (
       <div style={{ visibility: "hidden" }}>
         {children}

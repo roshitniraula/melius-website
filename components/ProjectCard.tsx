@@ -2,22 +2,24 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import type { Project } from "@/data/projects"
 
 interface Props {
   project: Project
   index?: number
-  large?: boolean // for featured/hero card layout
+  large?: boolean
+  sizes?: string
 }
 
-export default function ProjectCard({ project, index = 0, large = false }: Props) {
+export default function ProjectCard({ project, index = 0, large = false, sizes = "(max-width: 768px) 100vw, 50vw" }: Props) {
+  const prefersReduced = useReducedMotion()
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: prefersReduced ? 0 : 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.65, delay: index * 0.08 }}
+      transition={{ duration: prefersReduced ? 0.15 : 0.65, delay: prefersReduced ? 0 : index * 0.08 }}
     >
       <Link href={`/projects/${project.slug}`} className="group block">
         {/* Image / Placeholder */}
@@ -30,8 +32,8 @@ export default function ProjectCard({ project, index = 0, large = false }: Props
               src={project.coverImage}
               alt={project.title}
               fill
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-contain transition-transform duration-700 group-hover:scale-105"
+              sizes={sizes}
             />
           ) : (
             /* Placeholder until real images are added */
@@ -62,7 +64,7 @@ export default function ProjectCard({ project, index = 0, large = false }: Props
         {/* Info */}
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="font-display text-ink group-hover:text-maroon transition-colors"
+            <h3 className="font-display font-bold text-ink uppercase group-hover:text-maroon transition-colors"
               style={{ fontSize: large ? "clamp(22px, 2.5vw, 30px)" : "clamp(18px, 2vw, 24px)" }}>
               {project.title}
             </h3>

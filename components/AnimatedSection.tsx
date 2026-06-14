@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { ReactNode } from "react"
 
 interface Props {
@@ -16,12 +16,15 @@ export default function AnimatedSection({
   delay = 0,
   direction = "up",
 }: Props) {
-  const initial =
-    direction === "up"
-      ? { opacity: 0, y: 28 }
-      : direction === "left"
-      ? { opacity: 0, x: -28 }
-      : { opacity: 0 }
+  const prefersReduced = useReducedMotion()
+
+  const initial = prefersReduced
+    ? { opacity: 0 }
+    : direction === "up"
+    ? { opacity: 0, y: 28 }
+    : direction === "left"
+    ? { opacity: 0, x: -28 }
+    : { opacity: 0 }
 
   return (
     <motion.div
@@ -29,7 +32,11 @@ export default function AnimatedSection({
       initial={initial}
       whileInView={{ opacity: 1, y: 0, x: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      transition={{
+        duration: prefersReduced ? 0.15 : 0.7,
+        delay: prefersReduced ? 0 : delay,
+        ease: [0.25, 0.1, 0.25, 1],
+      }}
     >
       {children}
     </motion.div>

@@ -2,16 +2,7 @@
 
 import { useState } from "react"
 
-type Status = "idle" | "sending" | "success" | "error"
-
-const projectTypes = [
-  "Visual Identity",
-  "Campaign Concept",
-  "Creative Direction",
-  "Social-First Storytelling",
-  "Brand Strategy",
-  "Not sure yet",
-]
+type Status = "idle" | "sending" | "success" | "fallback" | "error"
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle")
@@ -21,159 +12,162 @@ export default function ContactForm() {
     setStatus("sending")
 
     const form = e.currentTarget
-    const data = new FormData(form)
+    const data = Object.fromEntries(new FormData(form))
 
-    /*
-     * TODO: Wire up your email service here.
-     * Recommended: Resend (resend.com) — free tier, built for Next.js + Vercel.
-     *
-     * Steps:
-     *   1. npm install resend
-     *   2. Create /app/api/contact/route.ts
-     *   3. Add RESEND_API_KEY to Vercel environment variables
-     *   4. Replace the setTimeout below with a fetch to /api/contact
-     *
-     * Example API route in /app/api/contact/route.ts:
-     *   import { Resend } from "resend"
-     *   const resend = new Resend(process.env.RESEND_API_KEY)
-     *   export async function POST(req: Request) {
-     *     const body = await req.json()
-     *     await resend.emails.send({
-     *       from: "website@melius.studio",
-     *       to: "contact@melius.com",
-     *       subject: `New inquiry from ${body.name}`,
-     *       text: JSON.stringify(body, null, 2),
-     *     })
-     *     return Response.json({ ok: true })
-     *   }
-     */
-    await new Promise((r) => setTimeout(r, 800)) // remove when email is wired up
-    setStatus("success")
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      })
+      if (res.ok) {
+        setStatus("success")
+      } else if (res.status === 503) {
+        setStatus("fallback")
+      } else {
+        setStatus("error")
+      }
+    } catch {
+      setStatus("error")
+    }
   }
 
   if (status === "success") {
     return (
-      <div className="py-16 text-center">
-        <div className="w-px h-12 bg-maroon/30 mx-auto mb-8" />
-        <p className="font-display text-maroon mb-3" style={{ fontSize: "clamp(24px, 3vw, 36px)" }}>
+      <div className="bg-cream rounded-xl p-10 text-center">
+        <div className="w-px h-12 bg-maroon/30 mx-auto mb-6" />
+        <p className="font-display font-bold text-maroon uppercase mb-3" style={{ fontSize: "clamp(22px, 3vw, 32px)" }}>
           Thanks — we&apos;ll be in touch.
         </p>
-        <p className="text-ink/50 text-sm leading-relaxed max-w-xs mx-auto">
+        <p className="text-ink/50 text-[14px] leading-relaxed max-w-xs mx-auto">
           We read every message and reply within a few days.
-          While you wait, follow the work on Instagram.
         </p>
         <a
           href="https://instagram.com/melius.branding"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 mt-8 text-xs tracking-[0.2em] uppercase text-maroon hover:text-ink transition-colors"
+          className="inline-flex items-center gap-2 mt-6 text-[12px] font-bold tracking-[0.15em] uppercase text-maroon hover:text-ink transition-colors"
         >
-          @melius.branding
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-            <path d="M1 9L9 1M9 1H4M9 1V6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
+          @melius.branding →
+        </a>
+      </div>
+    )
+  }
+
+  if (status === "fallback") {
+    return (
+      <div className="bg-cream rounded-xl p-10 text-center">
+        <div className="w-px h-12 bg-maroon/30 mx-auto mb-6" />
+        <p className="font-display font-bold text-maroon uppercase mb-3" style={{ fontSize: "clamp(22px, 3vw, 32px)" }}>
+          Reach Us Directly
+        </p>
+        <p className="text-ink/50 text-[14px] leading-relaxed max-w-xs mx-auto mb-6">
+          Drop us a line and we&apos;ll reply within a few days.
+        </p>
+        <a
+          href="mailto:hello@meliusbranding.com"
+          className="inline-flex items-center gap-2 text-[13px] font-bold tracking-[0.1em] uppercase text-maroon hover:text-ink transition-colors"
+        >
+          hello@meliusbranding.com →
         </a>
       </div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
-      {/* Name + Company */}
-      <div className="grid md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-xs tracking-[0.2em] uppercase text-ink/50 mb-2">
-            Your name *
-          </label>
-          <input
-            type="text"
-            name="name"
-            required
-            placeholder="Jane Smith"
-            className="w-full bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-ink placeholder:text-ink/25 text-sm outline-none transition-colors"
-          />
-        </div>
-        <div>
-          <label className="block text-xs tracking-[0.2em] uppercase text-ink/50 mb-2">
-            Company / Brand
-          </label>
-          <input
-            type="text"
-            name="company"
-            placeholder="Your brand"
-            className="w-full bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-ink placeholder:text-ink/25 text-sm outline-none transition-colors"
-          />
-        </div>
-      </div>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-7">
+      <h2
+        className="font-display font-bold text-ink uppercase mb-1"
+        style={{ fontSize: "clamp(22px, 3vw, 32px)" }}
+      >
+        TELL US ABOUT YOUR BRAND
+      </h2>
 
-      {/* Email */}
-      <div>
-        <label className="block text-xs tracking-[0.2em] uppercase text-ink/50 mb-2">
-          Email *
+      {/* Name */}
+      <div className="flex flex-col gap-2">
+        <label htmlFor="contact-name" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
+          YOUR NAME *
         </label>
         <input
-          type="email"
-          name="email"
+          id="contact-name"
+          type="text"
+          name="name"
           required
-          placeholder="you@brand.com"
-          className="w-full bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-ink placeholder:text-ink/25 text-sm outline-none transition-colors"
+          placeholder="Jane Doe"
+          className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
         />
       </div>
 
-      {/* Project type */}
-      <div>
-        <label className="block text-xs tracking-[0.2em] uppercase text-ink/50 mb-3">
-          What do you need?
+      {/* Email */}
+      <div className="flex flex-col gap-2">
+        <label htmlFor="contact-email" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
+          EMAIL *
         </label>
-        <div className="flex flex-wrap gap-2">
-          {projectTypes.map((type) => (
-            <label key={type} className="cursor-pointer">
-              <input type="radio" name="projectType" value={type} className="peer hidden" />
-              <span className="block border border-ink/20 peer-checked:border-maroon peer-checked:bg-maroon peer-checked:text-chalk text-ink/60 px-4 py-2 text-xs tracking-[0.15em] uppercase hover:border-maroon/50 transition-colors">
-                {type}
-              </span>
-            </label>
-          ))}
-        </div>
+        <input
+          id="contact-email"
+          type="email"
+          name="email"
+          required
+          placeholder="jane@brand.com"
+          className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
+        />
+      </div>
+
+      {/* Brand / Company */}
+      <div className="flex flex-col gap-2">
+        <label htmlFor="contact-brand" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
+          BRAND OR COMPANY
+        </label>
+        <input
+          id="contact-brand"
+          type="text"
+          name="brand"
+          placeholder="What's the name of your brand?"
+          className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
+        />
       </div>
 
       {/* Message */}
-      <div>
-        <label className="block text-xs tracking-[0.2em] uppercase text-ink/50 mb-2">
-          Tell us about it *
+      <div className="flex flex-col gap-2">
+        <label htmlFor="contact-message" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
+          WHAT ARE YOU BUILDING? *
         </label>
         <textarea
+          id="contact-message"
           name="message"
           required
-          rows={4}
-          placeholder="What are you building? What do you need? Where are you in the process?"
-          className="w-full bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-ink placeholder:text-ink/25 text-sm outline-none transition-colors resize-none"
+          rows={5}
+          placeholder="Tell us about your brand, your audience, and what recognition looks like for you."
+          className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors resize-none"
         />
       </div>
 
       {/* Submit */}
-      <div className="pt-2">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="inline-flex items-center gap-3 bg-maroon text-chalk px-10 py-4 text-xs tracking-[0.2em] uppercase hover:bg-ink transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-        >
-          {status === "sending" ? "Sending…" : "Send message"}
-          {status !== "sending" && (
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M1 11L11 1M11 1H4.5M11 1V8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          )}
-        </button>
-        {status === "error" && (
-          <p className="mt-3 text-xs text-red-600">
-            Something went wrong. Email us directly at{" "}
-            <a href="mailto:contact@melius.com" className="underline">
-              contact@melius.com
-            </a>
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="mt-2 self-start bg-maroon text-chalk font-bold tracking-[0.06em] uppercase text-[14px] px-10 py-4 hover:bg-ink transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+      >
+        {status === "sending" ? "SENDING…" : "SEND IT →"}
+      </button>
+
+      {status === "error" && (
+        <div role="alert" className="border-l-2 border-maroon pl-4">
+          <p className="text-[13px] text-ink/70 mb-1">
+            Something went wrong on our end.
           </p>
-        )}
-      </div>
+          <p className="text-[13px] text-ink/70">
+            Email us directly at{" "}
+            <a
+              href="mailto:hello@meliusbranding.com"
+              className="text-maroon underline font-bold hover:text-ink transition-colors"
+            >
+              hello@meliusbranding.com
+            </a>
+            {" "}— we reply within a few days.
+          </p>
+        </div>
+      )}
     </form>
   )
 }

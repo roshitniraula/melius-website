@@ -11,7 +11,9 @@ export default function Loader({ onComplete }: LoaderProps) {
   const [visible, setVisible] = useState(true)
 
   function handleFillComplete() {
-    // Brief pause after fill, then slide up and reveal the site
+    // Hold the full MELIUS text for 400ms, then slide the screen up.
+    // onComplete fires 750ms later (matching the exit transition) so content
+    // fades in only after the loader has fully left the viewport.
     setTimeout(() => {
       setVisible(false)
       setTimeout(onComplete, 750)
@@ -27,20 +29,17 @@ export default function Loader({ onComplete }: LoaderProps) {
           exit={{ y: "-100%" }}
           transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
         >
-          {/* MELIUS letter fill animation */}
-          <div className="relative select-none">
-            {/* Ghost layer — very faint outline of the word */}
+          {/* MELIUS text fill animation */}
+          <div className="relative inline-block select-none">
+            {/* Ghost layer — faint, sets dimensions */}
             <span
-              className="block font-display leading-none tracking-[0.12em]"
-              style={{
-                fontSize: "clamp(64px, 13vw, 144px)",
-                color: "rgba(254, 254, 254, 0.12)",
-              }}
+              className="font-display font-bold uppercase text-chalk/10 block"
+              style={{ fontSize: "clamp(72px, 18vw, 140px)", letterSpacing: "0.12em" }}
             >
               MELIUS
             </span>
 
-            {/* Fill layer — cream color, revealed from bottom to top */}
+            {/* Fill layer — revealed from bottom to top */}
             <motion.div
               className="absolute inset-0 overflow-hidden"
               initial={{ clipPath: "inset(100% 0 0 0)" }}
@@ -53,22 +52,22 @@ export default function Loader({ onComplete }: LoaderProps) {
               onAnimationComplete={handleFillComplete}
             >
               <span
-                className="block font-display leading-none tracking-[0.12em] text-chalk"
-                style={{ fontSize: "clamp(64px, 13vw, 144px)" }}
+                className="font-display font-bold uppercase text-chalk block"
+                style={{ fontSize: "clamp(72px, 18vw, 140px)", letterSpacing: "0.12em" }}
               >
                 MELIUS
               </span>
             </motion.div>
           </div>
 
-          {/* Tagline — fades in as fill completes */}
+          {/* Tagline */}
           <motion.p
-            className="absolute bottom-12 text-chalk/50 text-xs tracking-[0.35em] uppercase"
+            className="absolute bottom-12 text-chalk/50 text-[11px] font-bold tracking-[0.35em] uppercase"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.6, duration: 0.8 }}
           >
-            we overthink brands so you don&apos;t have to
+            WE OVERTHINK BRANDS SO YOU DON&apos;T HAVE TO
           </motion.p>
         </motion.div>
       )}
