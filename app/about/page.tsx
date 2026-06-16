@@ -122,7 +122,7 @@ export default function AboutPage() {
           <div className="grid md:grid-cols-2 gap-16 max-w-2xl mx-auto">
             {[
               { name: "SWECHHA KARN", image: "/images/founders/SwechhaKarn.png" },
-              { name: "NASYA ESCOBAR", image: "/images/founders/NaysaEscobar.png" },
+              { name: "NAYSA ESCOBAR", image: "/images/founders/NaysaEscobar.png" },
             ].map((founder, i) => (
               <AnimatedSection key={founder.name} delay={i * 0.12} className="flex flex-col items-center gap-5">
                 <div className="relative w-52 h-52 rounded-full overflow-hidden border-2 border-ink/10">
