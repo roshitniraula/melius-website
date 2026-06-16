@@ -59,10 +59,9 @@ export default function Home() {
                     muted
                     loop
                     playsInline
-                    style={{ position: "absolute", top: "6%", bottom: "6%", left: 0, right: 0, width: "100%", height: "88%", objectFit: "cover" }}
+                    style={{ display: "block", position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
                   >
-                    <source src="/videos/videoPlayback.mp4" type="video/mp4" />
-                    <source src="/videos/videoPlayback.mov" type="video/quicktime" />
+                    <source src="/videos/homeVideo.mp4" type="video/mp4" />
                   </video>
                 </div>
               </div>
