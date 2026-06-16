@@ -39,50 +39,11 @@ export default function ContactPage() {
         </svg>
       </header>
 
-      {/* ── FORM + INFO ───────────────────────────────────────────────────── */}
+      {/* ── FORM ─────────────────────────────────────────────────────────── */}
       <section className="bg-chalk py-12 md:py-16 px-6 md:px-10 pb-20 md:pb-28">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-[1.1fr_0.9fr] gap-16 items-start">
-          {/* Form */}
+        <div className="max-w-xl mx-auto">
           <AnimatedSection delay={0.05}>
             <ContactForm />
-          </AnimatedSection>
-
-          {/* Info sidebar */}
-          <AnimatedSection delay={0.15} className="flex flex-col gap-8 pt-2">
-            <div>
-              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-maroon mb-2">SOCIAL</p>
-              <p className="font-display font-bold text-ink text-[22px] uppercase tracking-wide">@melius.branding</p>
-              <p className="text-[14px] text-ink/50 mt-1">Instagram · Threads · LinkedIn</p>
-            </div>
-
-            <div>
-              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-maroon mb-2">EMAIL</p>
-              <a
-                href="mailto:hello@meliusbranding.com"
-                className="font-display font-bold text-ink text-[20px] uppercase tracking-wide hover:text-maroon transition-colors"
-              >
-                hello@meliusbranding.com
-              </a>
-            </div>
-
-            <div>
-              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-maroon mb-2">BASED IN</p>
-              <p className="font-display font-bold text-ink text-[22px] uppercase tracking-wide">NEW YORK CITY</p>
-            </div>
-
-            {/* Callout — open, borderless */}
-            <div className="border-t border-ink/10 pt-8">
-              <p
-                className="font-display font-bold text-maroon uppercase leading-snug"
-                style={{ fontSize: "clamp(16px, 2vw, 22px)" }}
-              >
-                CALL OUT WHAT WORKS, FIX WHAT DOESN&apos;T, AND BUILD IN PUBLIC.
-              </p>
-            </div>
-
-            <p className="text-[12px] text-ink/35 leading-relaxed">
-              We read every message and reply within a few days. Not ready yet? Follow the work on Instagram for a sense of what we do.
-            </p>
           </AnimatedSection>
         </div>
       </section>

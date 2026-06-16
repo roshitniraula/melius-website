@@ -24,7 +24,7 @@ export default function ProjectCard({ project, index = 0, large = false, sizes =
       <Link href={`/projects/${project.slug}`} className="group block">
         {/* Image / Placeholder */}
         <div
-          className={`relative overflow-hidden mb-5 ${large ? "aspect-[16/10]" : "aspect-[4/3]"}`}
+          className={`relative overflow-hidden mb-5 ${large ? "aspect-[3/4]" : "aspect-[3/4]"}`}
           style={{ backgroundColor: project.coverColor }}
         >
           {project.coverImage ? (
@@ -32,7 +32,7 @@ export default function ProjectCard({ project, index = 0, large = false, sizes =
               src={project.coverImage}
               alt={project.title}
               fill
-              className="object-contain transition-transform duration-700 group-hover:scale-105"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
               sizes={sizes}
             />
           ) : (

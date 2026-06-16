@@ -102,14 +102,14 @@ export default function GallerySection({ images, title, coverColor }: Props) {
                   aria-label={`View ${title} image ${i + 1} of ${images.length}`}
                 >
                   <div
-                    className="relative aspect-[4/3] overflow-hidden"
+                    className="relative aspect-[3/4] overflow-hidden"
                     style={{ backgroundColor: coverColor }}
                   >
                     <Image
                       src={img}
                       alt={`${title} — ${i + 1}`}
                       fill
-                      className="object-contain transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                       sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">

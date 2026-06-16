@@ -4,15 +4,26 @@ import { useState } from "react"
 
 type Status = "idle" | "sending" | "success" | "fallback" | "error"
 
+const interests = [
+  "30 MINUTE CONSULT",
+  "BRAND REFRESH",
+  "BRAND STRATEGY",
+  "SOCIAL STRATEGY",
+]
+
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle")
+  const [selected, setSelected] = useState<string | null>(null)
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setStatus("sending")
 
     const form = e.currentTarget
-    const data = Object.fromEntries(new FormData(form))
+    const data = {
+      ...Object.fromEntries(new FormData(form)),
+      interest: selected ?? "",
+    }
 
     try {
       const res = await fetch("/api/contact", {
@@ -75,18 +86,11 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-7">
-      <h2
-        className="font-display font-bold text-ink uppercase mb-1"
-        style={{ fontSize: "clamp(22px, 3vw, 32px)" }}
-      >
-        TELL US ABOUT YOUR BRAND
-      </h2>
-
+    <form onSubmit={handleSubmit} className="flex flex-col gap-8">
       {/* Name */}
       <div className="flex flex-col gap-2">
         <label htmlFor="contact-name" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
-          YOUR NAME *
+          NAME *
         </label>
         <input
           id="contact-name"
@@ -94,6 +98,20 @@ export default function ContactForm() {
           name="name"
           required
           placeholder="Jane Doe"
+          className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
+        />
+      </div>
+
+      {/* Brand or Organization */}
+      <div className="flex flex-col gap-2">
+        <label htmlFor="contact-brand" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
+          BRAND OR ORGANIZATION
+        </label>
+        <input
+          id="contact-brand"
+          type="text"
+          name="brand"
+          placeholder="What's the name of your brand?"
           className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
         />
       </div>
@@ -113,33 +131,27 @@ export default function ContactForm() {
         />
       </div>
 
-      {/* Brand / Company */}
-      <div className="flex flex-col gap-2">
-        <label htmlFor="contact-brand" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
-          BRAND OR COMPANY
-        </label>
-        <input
-          id="contact-brand"
-          type="text"
-          name="brand"
-          placeholder="What's the name of your brand?"
-          className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
-        />
-      </div>
-
-      {/* Message */}
-      <div className="flex flex-col gap-2">
-        <label htmlFor="contact-message" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
-          WHAT ARE YOU BUILDING? *
-        </label>
-        <textarea
-          id="contact-message"
-          name="message"
-          required
-          rows={5}
-          placeholder="Tell us about your brand, your audience, and what recognition looks like for you."
-          className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors resize-none"
-        />
+      {/* Interest selector */}
+      <div className="flex flex-col gap-4">
+        <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
+          WHAT ARE YOU MOST INTERESTED IN?
+        </p>
+        <div className="flex flex-wrap gap-3">
+          {interests.map((option) => (
+            <button
+              key={option}
+              type="button"
+              onClick={() => setSelected(selected === option ? null : option)}
+              className={`border font-bold tracking-[0.06em] uppercase text-[12px] px-5 py-2.5 transition-colors ${
+                selected === option
+                  ? "bg-maroon text-chalk border-maroon"
+                  : "border-ink/20 text-ink/60 hover:border-maroon hover:text-maroon"
+              }`}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Submit */}
@@ -148,7 +160,7 @@ export default function ContactForm() {
         disabled={status === "sending"}
         className="mt-2 self-start bg-maroon text-chalk font-bold tracking-[0.06em] uppercase text-[14px] px-10 py-4 hover:bg-ink transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {status === "sending" ? "SENDING…" : "SEND IT →"}
+        {status === "sending" ? "SENDING…" : "SUBMIT"}
       </button>
 
       {status === "error" && (

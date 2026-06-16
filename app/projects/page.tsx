@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 // Feature the first project that has a cover image so the hero slot is never empty.
 // Falls back to projects[0] if no images exist yet (shouldn't happen post-launch).
 const featured = projects.find((p) => p.coverImage) ?? projects[0]
-const grid = projects.filter((p) => p.slug !== featured.slug)
+const grid = projects
 
 export default function ProjectsPage() {
   return (
@@ -55,7 +55,7 @@ export default function ProjectsPage() {
           <AnimatedSection>
             <Link href={`/projects/${featured.slug}`} className="group block">
               <div
-                className="relative aspect-[4/5] overflow-hidden"
+                className="relative aspect-[3/4] overflow-hidden"
                 style={{ backgroundColor: featured.coverColor }}
               >
                 {featured.coverImage && (
@@ -63,7 +63,7 @@ export default function ProjectsPage() {
                     src={featured.coverImage}
                     alt={featured.title}
                     fill
-                    className="object-contain transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 )}
@@ -108,17 +108,10 @@ export default function ProjectsPage() {
       <ProjectsGrid projects={grid} />
 
       {/* ── CTA BAND ─────────────────────────────────────────────────────── */}
-      <section
-        className="py-16 md:py-20 px-6 text-center"
-        style={{
-          backgroundColor: "#5E0D1C",
-          backgroundImage:
-            "radial-gradient(circle at 20% 30%,rgba(255,230,225,0.07),transparent 45%)," +
-            "radial-gradient(circle at 85% 75%,rgba(0,0,0,0.55),transparent 55%)," +
-            "repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,0.10) 0,rgba(0,0,0,0.10) 2px,transparent 2px,transparent 6px)",
-        }}
-      >
-        <AnimatedSection>
+      <section className="relative overflow-hidden py-16 md:py-20 px-6 text-center">
+        <Image src="/images/backdrop-design.png" alt="" aria-hidden="true" fill className="object-cover scale-125" sizes="100vw" />
+        <div className="absolute inset-0 bg-maroon/85" />
+        <AnimatedSection className="relative z-10">
           <p
             className="font-display font-bold text-chalk uppercase mx-auto max-w-3xl leading-tight"
             style={{ fontSize: "clamp(24px, 4vw, 42px)" }}
@@ -129,7 +122,7 @@ export default function ProjectsPage() {
             href="/contact"
             className="inline-flex items-center gap-3 mt-8 bg-cream text-maroon font-bold tracking-[0.06em] uppercase text-[14px] px-10 py-4 hover:bg-chalk transition-colors"
           >
-            LET&apos;S CONNECT!
+            CONTACT
           </Link>
         </AnimatedSection>
       </section>

@@ -77,7 +77,7 @@ export default function Footer() {
             <Link href="/" className="text-cream hover:text-chalk transition-colors">Home</Link>
             <Link href="/about" className="text-cream hover:text-chalk transition-colors">About Us</Link>
             <Link href="/projects" className="text-cream hover:text-chalk transition-colors">Projects</Link>
-            <Link href="/contact" className="text-cream hover:text-chalk transition-colors">Let&apos;s Connect!</Link>
+            <Link href="/contact" className="text-cream hover:text-chalk transition-colors">Contact</Link>
           </div>
         </div>
 

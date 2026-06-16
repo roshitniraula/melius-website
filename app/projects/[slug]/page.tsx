@@ -97,12 +97,14 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </div>
 
-      {/* ── COVER IMAGE ──────────────────────────────────────────────────────── */}
-      <section className="bg-chalk px-6 md:px-10 py-8">
-        <div className="max-w-6xl mx-auto">
+      {/* ── COVER + OVERVIEW ─────────────────────────────────────────────────── */}
+      <section className="bg-chalk px-6 md:px-10 py-12 md:py-16">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-start">
+
+          {/* Cover image — portrait to match actual campaign image ratios */}
           <AnimatedSection>
             <div
-              className="relative aspect-[16/9] w-full overflow-hidden"
+              className="relative aspect-[3/4] overflow-hidden"
               style={{ backgroundColor: project.coverColor }}
             >
               {project.coverImage ? (
@@ -111,8 +113,8 @@ export default async function ProjectPage({ params }: Props) {
                   alt={project.title}
                   fill
                   priority
-                  className="object-contain"
-                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                 />
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
@@ -129,13 +131,9 @@ export default async function ProjectPage({ params }: Props) {
               )}
             </div>
           </AnimatedSection>
-        </div>
-      </section>
 
-      {/* ── PROJECT BODY ─────────────────────────────────────────────────────── */}
-      <section className="bg-chalk px-6 md:px-10 pb-16 md:pb-20">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20">
-          <AnimatedSection>
+          {/* Overview + At a Glance */}
+          <AnimatedSection delay={0.12} className="md:pt-4">
             <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-maroon mb-4">THE WORK</p>
             <p className="text-[16px] text-ink/75 leading-relaxed">{project.overview}</p>
 
@@ -153,23 +151,24 @@ export default async function ProjectPage({ params }: Props) {
                 {project.year}
               </span>
             </div>
-          </AnimatedSection>
 
-          <AnimatedSection delay={0.12}>
-            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-maroon mb-4">AT A GLANCE</p>
-            <dl className="space-y-4">
-              {[
-                { label: "Studio", value: "Melius" },
-                { label: "Category", value: project.category },
-                { label: "Year", value: project.year },
-                { label: "Deliverables", value: project.tags.join(", ") },
-              ].map(({ label, value }) => (
-                <div key={label} className="border-t border-ink/10 pt-4">
-                  <dt className="text-[11px] font-bold tracking-[0.15em] uppercase text-ink/40 mb-1">{label}</dt>
-                  <dd className="text-[14px] text-ink font-bold uppercase">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            {/* At a Glance */}
+            <div className="mt-10">
+              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-maroon mb-4">AT A GLANCE</p>
+              <dl className="space-y-4">
+                {[
+                  { label: "Studio", value: "Melius" },
+                  { label: "Category", value: project.category },
+                  { label: "Year", value: project.year },
+                  { label: "Deliverables", value: project.tags.join(", ") },
+                ].map(({ label, value }) => (
+                  <div key={label} className="border-t border-ink/10 pt-4">
+                    <dt className="text-[11px] font-bold tracking-[0.15em] uppercase text-ink/40 mb-1">{label}</dt>
+                    <dd className="text-[14px] text-ink font-bold uppercase">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
             {project.instagramUrl && (
               <a
@@ -218,39 +217,31 @@ export default async function ProjectPage({ params }: Props) {
       {/* ── NEXT / PREV ──────────────────────────────────────────────────────── */}
       <section className="border-t border-ink/10 bg-chalk">
         <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ink/10">
-          {prev ? (
-            <Link
-              href={`/projects/${prev.slug}`}
-              className="group px-6 md:px-12 py-10 flex flex-col gap-2 hover:bg-cream transition-colors"
-            >
-              <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-ink/30 group-hover:text-maroon transition-colors">
-                ← Previous
-              </span>
-              <span className="font-display font-bold text-[22px] text-ink uppercase group-hover:text-maroon transition-colors">
-                {prev.title.toUpperCase()}
-              </span>
-              <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink/40">{prev.category}</span>
-            </Link>
-          ) : (
-            <div />
-          )}
+          <Link
+            href={`/projects/${prev.slug}`}
+            className="group px-6 md:px-12 py-10 flex flex-col gap-2 hover:bg-cream transition-colors"
+          >
+            <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-ink/30 group-hover:text-maroon transition-colors">
+              ← Previous
+            </span>
+            <span className="font-display font-bold text-[22px] text-ink uppercase group-hover:text-maroon transition-colors">
+              {prev.title.toUpperCase()}
+            </span>
+            <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink/40">{prev.category}</span>
+          </Link>
 
-          {next ? (
-            <Link
-              href={`/projects/${next.slug}`}
-              className="group px-6 md:px-12 py-10 flex flex-col gap-2 items-end text-right hover:bg-cream transition-colors"
-            >
-              <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-ink/30 group-hover:text-maroon transition-colors">
-                Next →
-              </span>
-              <span className="font-display font-bold text-[22px] text-ink uppercase group-hover:text-maroon transition-colors">
-                {next.title.toUpperCase()}
-              </span>
-              <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink/40">{next.category}</span>
-            </Link>
-          ) : (
-            <div />
-          )}
+          <Link
+            href={`/projects/${next.slug}`}
+            className="group px-6 md:px-12 py-10 flex flex-col gap-2 items-end text-right hover:bg-cream transition-colors"
+          >
+            <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-ink/30 group-hover:text-maroon transition-colors">
+              Next →
+            </span>
+            <span className="font-display font-bold text-[22px] text-ink uppercase group-hover:text-maroon transition-colors">
+              {next.title.toUpperCase()}
+            </span>
+            <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink/40">{next.category}</span>
+          </Link>
         </div>
       </section>
     </main>
