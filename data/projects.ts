@@ -22,7 +22,7 @@ export const projects: Project[] = [
     title: "Colombian Green",
     tagline: "A taste of Colombia. Passionfruit for taste. Lime for the forest and vibes.",
     category: "Visual Identity",
-    year: "2025",
+    year: "2026",
     description:
       "A sparkling water brand blending lime and passionfruit with a little taste of heritage.",
     overview:
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     title: "Late Night Brine",
     tagline: "Built for the 2am craving.",
     category: "Visual Identity",
-    year: "2025",
+    year: "2026",
     description:
       "A pickle brand positioned as after-hours indulgence. Deep green and warm yellow. Moody, nostalgic, culture-coded.",
     overview:
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     title: "Kool Cherry",
     tagline: "Unapologetically sweet.",
     category: "Visual Identity",
-    year: "2025",
+    year: "2026",
     description:
       "A bold, Y2K-coded cherry drink identity. Bright, oversaturated, and built to stop a scroll.",
     overview:
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     title: "Joyride",
     tagline: "Take the long way.",
     category: "Campaign Concept",
-    year: "2025",
+    year: "2026",
     description:
       "A lifestyle brand built around the ritual of movement. Identity and campaign for the brand that believes the journey is the point.",
     overview:
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     title: "Found It",
     tagline: "Everything lost. Made findable.",
     category: "Brand Concept",
-    year: "2025",
+    year: "2026",
     description:
       "A discovery-first brand built around the thrill of the find. Identity, packaging, and social presence for things you didn't know you were looking for.",
     overview:
@@ -120,7 +120,7 @@ export const projects: Project[] = [
     title: "Pigeon Club",
     tagline: "For the regulars.",
     category: "Visual Identity",
-    year: "2025",
+    year: "2026",
     description:
       "A restaurant and bar identity built on neighborhood familiarity. Classic, specific, and made for the people who keep coming back.",
     overview:
