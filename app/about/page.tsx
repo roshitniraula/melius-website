@@ -22,7 +22,7 @@ export default function AboutPage() {
       {/* ── PAGE HEADER ──────────────────────────────────────────────────── */}
       <header className="relative pt-16 pb-28 text-center overflow-hidden">
         <Image src="/images/backdrop-design.png" alt="" aria-hidden="true" fill priority className="object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-maroon/85" />
         <div className="relative z-10">
           <p className="text-[13px] font-bold tracking-[0.3em] uppercase text-cream/80 mb-3">
             ABOUT MELIUS
@@ -39,34 +39,8 @@ export default function AboutPage() {
         </svg>
       </header>
 
-      {/* ── STORY ────────────────────────────────────────────────────────── */}
-      <section className="bg-chalk py-14 md:py-20 px-6 md:px-10">
-        <div className="max-w-6xl mx-auto">
-          <AnimatedSection>
-            <h2
-              className="font-display font-bold text-ink uppercase leading-none mb-6"
-              style={{ fontSize: "clamp(28px, 4vw, 44px)" }}
-            >
-              BRANDING IS RECOGNITION
-            </h2>
-            <div className="grid md:grid-cols-3 gap-8 mb-12">
-              <p className="text-[16px] leading-relaxed text-ink/75">
-                Melius is a social-first branding studio built on the belief that branding is recognition. We create brands that feel clear, immediate, and distinct before they are explained.
-              </p>
-              <p className="text-[16px] leading-relaxed text-ink/75">
-                We started with a simple belief: the strongest brands aren&apos;t always the loudest. They&apos;re the ones people remember. The logo on a package, the color of a storefront, the campaign people keep sharing weeks later.
-              </p>
-              <p className="text-[16px] leading-relaxed text-ink/75">
-                Today, Melius combines strategy, content, and creative thinking to help brands build recognition. Along the way, we create original concepts, analyze the brands shaping culture, and explore what makes people pay attention in the first place.
-              </p>
-            </div>
-          </AnimatedSection>
-
-        </div>
-      </section>
-
       {/* ── TWO PHASES ───────────────────────────────────────────────────── */}
-      <section className="bg-chalk py-16 md:py-20 px-6 md:px-10">
+      <section className="bg-chalk py-12 md:py-16 px-6 md:px-10">
         <div className="max-w-6xl mx-auto">
           <AnimatedSection>
             <h2
@@ -107,16 +81,15 @@ export default function AboutPage() {
       </section>
 
       {/* ── FOUNDERS ─────────────────────────────────────────────────────── */}
-      <section className="bg-cream py-16 md:py-20 px-6 md:px-10">
+      <section className="bg-cream py-12 md:py-16 px-6 md:px-10">
         <div className="max-w-4xl mx-auto text-center">
           <AnimatedSection>
             <h2
-              className="font-display font-bold text-ink uppercase mb-2"
+              className="font-display font-bold text-ink uppercase mb-10"
               style={{ fontSize: "clamp(28px, 4vw, 44px)" }}
             >
               THE FOUNDERS
             </h2>
-            <div className="mb-12" />
           </AnimatedSection>
 
           <div className="grid md:grid-cols-2 gap-16 max-w-2xl mx-auto">

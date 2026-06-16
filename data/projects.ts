@@ -20,13 +20,13 @@ export const projects: Project[] = [
   {
     slug: "colombian-green",
     title: "Colombian Green",
-    tagline: "Calm, green, and made to be photographed.",
+    tagline: "A taste of Colombia. Passionfruit for taste. Lime for the forest and vibes.",
     category: "Visual Identity",
     year: "2025",
     description:
-      "A matcha brand with roots. Clean, editorial, and built for a feed that moves slowly on purpose.",
+      "A sparkling water brand blending lime and passionfruit with a little taste of heritage.",
     overview:
-      "Colombian Green is a matcha concept rooted in origin and ritual. The visual identity leans into muted greens, clean lines, and the kind of photography that makes you want to slow down. Packaging that sits beautifully on a counter. Content that earns saves, not just likes. Built for the consumer who drinks matcha because it means something — not just because it's in their routine.",
+      "Colombian Green is a sparkling water concept that blends lime and passionfruit into something new — a drink with clear positioning and a taste of Colombia built in. The visual identity draws from light and dark green: lime, passionfruit, jungle, jaguar. Packaging uses glass served in the Colombian Green cafe, designed to be sustainable and to show the passionfruit and lime blend in real life. This is how you build a brand from a simple tradition and turn it into a trendy topic.",
     coverColor: "#2D5016",
     coverImage: "/images/campaigns/Colombian Green/0002D09D-BDA2-4937-8EAD-FC2ED32120EA.png",
     images: [

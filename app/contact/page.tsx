@@ -22,14 +22,11 @@ export default function ContactPage() {
       {/* ── PAGE HEADER ──────────────────────────────────────────────────── */}
       <header className="relative pt-16 pb-28 text-center overflow-hidden">
         <Image src="/images/backdrop-design.png" alt="" aria-hidden="true" fill priority className="object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-maroon/85" />
         <div className="relative z-10">
-          <p className="text-[13px] font-bold tracking-[0.3em] uppercase text-cream/80 mb-3">
-            WORK WITH US
-          </p>
           <h1
             className="font-display font-bold text-chalk uppercase leading-[0.95]"
-            style={{ fontSize: "clamp(44px, 9vw, 88px)", textShadow: "0 6px 30px rgba(0,0,0,0.45)" }}
+            style={{ fontSize: "clamp(36px, 7vw, 60px)", textShadow: "0 6px 30px rgba(0,0,0,0.45)" }}
           >
             LET&apos;S CONNECT!
           </h1>

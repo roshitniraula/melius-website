@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
       {/* ── PROJECT HEADER ────────────────────────────────────────────────── */}
       <header className="relative pt-16 pb-28 text-center overflow-hidden">
         <Image src="/images/backdrop-design.png" alt="" aria-hidden="true" fill priority className="object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-maroon/85" />
         <div className="relative z-10">
           <p className="text-[12px] font-bold tracking-[0.25em] uppercase text-cream/70 mb-3">
             {project.category.toUpperCase()}

@@ -19,15 +19,6 @@ export default function ProjectsGrid({ projects }: Props) {
   return (
     <section className="bg-cream py-16 md:py-20 px-6 md:px-10">
       <div className="max-w-6xl mx-auto">
-        <AnimatedSection>
-          <h2
-            className="font-display font-bold text-ink uppercase text-center mb-8"
-            style={{ fontSize: "clamp(28px, 4vw, 44px)" }}
-          >
-            THE BRAND WORLDS
-          </h2>
-        </AnimatedSection>
-
         {/* Category filter */}
         <div className="flex flex-wrap gap-2 justify-center mb-12">
           {categories.map(cat => (

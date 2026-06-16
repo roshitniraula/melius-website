@@ -5,6 +5,7 @@ import AnimatedSection from "@/components/AnimatedSection"
 import ProjectsGrid from "@/components/ProjectsGrid"
 import { projects } from "@/data/projects"
 
+
 export const metadata: Metadata = {
   title: "Projects",
   description:
@@ -13,15 +14,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Melius Makes — Projects",
     description:
-      "Original brand concepts built end to end — identity, packaging, campaign, and content. See what Melius does.",
-    images: ["/images/campaigns/Colombian Green/0002D09D-BDA2-4937-8EAD-FC2ED32120EA.png"],
+      "See what Melius does — visual identity, packaging, campaign, and content for brands built to be remembered.",
+    images: ["/images/melius_cover.jpeg"],
   },
 }
-
-// Feature the first project that has a cover image so the hero slot is never empty.
-// Falls back to projects[0] if no images exist yet (shouldn't happen post-launch).
-const featured = projects.find((p) => p.coverImage) ?? projects[0]
-const grid = projects
 
 export default function ProjectsPage() {
   return (
@@ -29,7 +25,7 @@ export default function ProjectsPage() {
       {/* ── PAGE HEADER ──────────────────────────────────────────────────── */}
       <header className="relative pt-16 pb-28 text-center overflow-hidden">
         <Image src="/images/backdrop-design.png" alt="" aria-hidden="true" fill priority className="object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-maroon/85" />
         <div className="relative z-10">
           <p className="text-[13px] font-bold tracking-[0.3em] uppercase text-cream/80 mb-3">
             MELIUS MAKES
@@ -40,72 +36,14 @@ export default function ProjectsPage() {
           >
             PROJECTS
           </h1>
-          <p className="mt-5 mx-auto max-w-lg text-chalk/80 leading-relaxed text-[16px] px-6">
-            Original brand concepts built end to end — identity, packaging, campaign, and content.
-          </p>
         </div>
         <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute bottom-0 left-0 w-full z-10" style={{ height: 64 }}>
-          <path d="M0,46 C320,86 1040,6 1440,40 L1440,80 L0,80 Z" fill="#FEFEFE" />
+          <path d="M0,46 C320,86 1040,6 1440,40 L1440,80 L0,80 Z" fill="#F0E9E1" />
         </svg>
       </header>
 
-      {/* ── FEATURED PROJECT ─────────────────────────────────────────────── */}
-      <section className="bg-chalk py-12 md:py-16 px-6 md:px-10">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
-          <AnimatedSection>
-            <Link href={`/projects/${featured.slug}`} className="group block">
-              <div
-                className="relative aspect-[3/4] overflow-hidden"
-                style={{ backgroundColor: featured.coverColor }}
-              >
-                {featured.coverImage && (
-                  <Image
-                    src={featured.coverImage}
-                    alt={featured.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                )}
-              </div>
-            </Link>
-          </AnimatedSection>
-
-          <AnimatedSection delay={0.1}>
-            <p className="text-[12px] font-bold tracking-[0.25em] uppercase text-maroon mb-2">
-              FEATURED · {featured.category.toUpperCase()}
-            </p>
-            <h2
-              className="font-display font-bold text-ink uppercase leading-none mb-5"
-              style={{ fontSize: "clamp(32px, 5vw, 54px)" }}
-            >
-              {featured.title.toUpperCase()}
-            </h2>
-            <p className="text-[16px] leading-relaxed text-ink/70 max-w-md mb-6">
-              {featured.description}
-            </p>
-            <div className="flex flex-wrap gap-2 mb-8">
-              {featured.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="border-[1.5px] border-maroon text-maroon text-[11px] font-bold tracking-[0.06em] uppercase px-4 py-1.5 rounded-full"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <Link
-              href={`/projects/${featured.slug}`}
-              className="inline-block bg-maroon text-chalk font-bold tracking-[0.06em] uppercase text-[13px] px-8 py-3.5 hover:bg-ink transition-colors"
-            >
-              VIEW PROJECT →
-            </Link>
-          </AnimatedSection>
-        </div>
-      </section>
-
       {/* ── PROJECT GRID ─────────────────────────────────────────────────── */}
-      <ProjectsGrid projects={grid} />
+      <ProjectsGrid projects={projects} />
 
       {/* ── CTA BAND ─────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden py-16 md:py-20 px-6 text-center">

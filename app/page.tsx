@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <main>
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
-      <section className="relative pt-20 pb-32 text-center overflow-hidden">
+      <section className="relative pt-20 pb-[148px] text-center overflow-hidden">
         <Image
           src="/images/backdrop-design.png"
           alt=""
@@ -28,7 +28,7 @@ export default function Home() {
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-maroon/85" />
         <HeroAnimation />
 
         {/* Wavy SVG divider */}
@@ -43,33 +43,11 @@ export default function Home() {
       </section>
 
       {/* ── INTRO: HEADLINE + VIDEO ───────────────────────────────────────── */}
-      <section className="bg-chalk py-16 md:py-24 px-6 md:px-10">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
-          <AnimatedSection>
-            <p className="text-[13px] font-bold tracking-[0.08em] uppercase text-ink mb-3">
-              A BRANDING STUDIO FOR BRANDS WITH A POINT OF VIEW.
-            </p>
-            <h2
-              className="font-display font-bold text-ink leading-[0.94] uppercase mb-6"
-              style={{ fontSize: "clamp(38px, 6vw, 72px)" }}
-            >
-              WE BRAND THINGS<br />PEOPLE REMEMBER
-            </h2>
-            <p className="text-[17px] text-ink/65 mb-8 max-w-xl leading-relaxed">
-              Strategy, content, and creative direction rooted in culture.
-            </p>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-3 bg-maroon text-chalk font-bold tracking-[0.06em] uppercase text-[14px] px-10 py-4 hover:bg-ink transition-colors"
-            >
-              VIEW PROJECTS
-              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 12L12 1M12 1H4.5M12 1V8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
-            </Link>
-          </AnimatedSection>
-
+      <section className="relative z-10 bg-chalk pt-4 pb-10 px-6 md:px-10">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <AnimatedSection delay={0.12} className="flex justify-center">
-            {/* Phone mockup — tilted */}
-            <div style={{ transform: "rotate(5deg)", width: 240, position: "relative" }}>
+            {/* Phone mockup — tilted, overlaps hero above */}
+            <div style={{ transform: "rotate(-8deg)", width: 270, position: "relative", marginTop: "-100px" }}>
               {/* Shell */}
               <div style={{ background: "#0d0d0d", borderRadius: "2.8rem", padding: 10, border: "1px solid rgba(255,255,255,0.07)", boxShadow: "0 40px 100px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.3)" }}>
                 {/* Screen */}
@@ -88,17 +66,39 @@ export default function Home() {
                 </div>
               </div>
               {/* Power button (right) */}
-              <div style={{ position: "absolute", top: 100, right: -3, width: 3, height: 58, background: "rgba(255,255,255,0.11)", borderRadius: "0 2px 2px 0" }} />
+              <div style={{ position: "absolute", top: 110, right: -3, width: 3, height: 62, background: "rgba(255,255,255,0.11)", borderRadius: "0 2px 2px 0" }} />
               {/* Volume buttons (left) */}
-              <div style={{ position: "absolute", top: 76, left: -3, width: 3, height: 34, background: "rgba(255,255,255,0.11)", borderRadius: "2px 0 0 2px" }} />
-              <div style={{ position: "absolute", top: 120, left: -3, width: 3, height: 34, background: "rgba(255,255,255,0.11)", borderRadius: "2px 0 0 2px" }} />
+              <div style={{ position: "absolute", top: 84, left: -3, width: 3, height: 36, background: "rgba(255,255,255,0.11)", borderRadius: "2px 0 0 2px" }} />
+              <div style={{ position: "absolute", top: 132, left: -3, width: 3, height: 36, background: "rgba(255,255,255,0.11)", borderRadius: "2px 0 0 2px" }} />
             </div>
+          </AnimatedSection>
+
+          <AnimatedSection>
+            <p className="text-[13px] font-bold tracking-[0.08em] uppercase text-ink mb-3">
+              A BRANDING STUDIO FOR BRANDS WITH A POINT OF VIEW.
+            </p>
+            <h2
+              className="font-display font-bold text-ink leading-[0.94] uppercase mb-6"
+              style={{ fontSize: "clamp(26px, 4.5vw, 60px)" }}
+            >
+              WE BRAND THINGS<br />PEOPLE REMEMBER
+            </h2>
+            <p className="text-[17px] text-ink/65 mb-8 max-w-xl leading-relaxed">
+              Strategy, content, and creative direction rooted in culture
+            </p>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-3 bg-maroon text-chalk font-bold tracking-[0.06em] uppercase text-[14px] px-10 py-4 hover:bg-ink transition-colors"
+            >
+              VIEW PROJECTS
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 12L12 1M12 1H4.5M12 1V8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+            </Link>
           </AnimatedSection>
         </div>
       </section>
 
       {/* ── SERVICES / THREE PILLARS ──────────────────────────────────────── */}
-      <section className="relative overflow-hidden py-20 md:py-28 px-6 md:px-10">
+      <section className="relative overflow-hidden -mt-6 py-16 md:py-20 px-6 md:px-10">
         <Image src="/images/belowvideo.png" alt="" aria-hidden="true" fill className="object-cover blur-[2px] scale-105" sizes="100vw" />
         <div className="absolute inset-0 bg-black/70" />
         <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-14 md:gap-6 items-center">
@@ -115,7 +115,7 @@ export default function Home() {
                 <path d="M42 82 L58 82 M44 88 L56 88" />
                 <path d="M50 8 L50 2 M22 20 L18 16 M78 20 L82 16 M14 44 L8 44 M86 44 L92 44" />
               </svg>
-              <p className="mt-6 font-display font-bold text-cream uppercase tracking-[0.12em] text-[18px]">
+              <p className="mt-6 font-display font-extrabold text-cream uppercase tracking-[0.12em] text-[22px]">
                 MELIUS TAKES
               </p>
             </a>
@@ -132,7 +132,7 @@ export default function Home() {
                 <rect x="34" y="40" width="22" height="20" rx="4" />
                 <path d="M56 46 L68 41 L68 59 L56 54 Z" />
               </svg>
-              <p className="mt-6 font-display font-bold text-cream uppercase tracking-[0.12em] text-[18px]">
+              <p className="mt-6 font-display font-extrabold text-cream uppercase tracking-[0.12em] text-[22px]">
                 MELIUS MAKES
               </p>
             </Link>
@@ -153,7 +153,7 @@ export default function Home() {
                 <circle cx="89" cy="54" r="4.5" />
                 <path d="M81 70 C81 65 97 65 97 70" />
               </svg>
-              <p className="mt-6 font-display font-bold text-cream uppercase tracking-[0.12em] text-[18px]">
+              <p className="mt-6 font-display font-extrabold text-cream uppercase tracking-[0.12em] text-[22px]">
                 BRAND CONSULTING
               </p>
             </Link>
@@ -162,8 +162,8 @@ export default function Home() {
       </section>
 
       {/* ── ABOUT TEASER ──────────────────────────────────────────────────── */}
-      <section className="bg-chalk py-16 md:py-20 px-6 md:px-10">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+      <section className="bg-chalk py-12 md:py-16 px-6 md:px-10">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-center" style={{ gridTemplateColumns: "3fr 2fr" }}>
           <AnimatedSection>
             <p className="font-display font-bold text-[24px] tracking-[0.06em] uppercase text-ink mb-1">
               ABOUT MELIUS
@@ -192,13 +192,13 @@ export default function Home() {
           </AnimatedSection>
 
           <AnimatedSection delay={0.15}>
-            <div className="relative aspect-[3/4] overflow-hidden">
+            <div className="relative aspect-[4/5] overflow-hidden max-w-sm mx-auto w-full">
               <Image
                 src="/images/about-section.png"
                 alt="Melius studio"
                 fill
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 40vw"
               />
             </div>
           </AnimatedSection>
@@ -251,9 +251,9 @@ export default function Home() {
       </section>
 
       {/* ── SELECTED PROJECTS ─────────────────────────────────────────────── */}
-      <section className="bg-chalk py-16 md:py-20 px-6 md:px-10">
+      <section className="bg-chalk py-10 md:py-14 px-6 md:px-10">
         <div className="max-w-6xl mx-auto">
-          <AnimatedSection className="flex items-end justify-between mb-12">
+          <AnimatedSection className="flex items-end justify-between mb-8">
             <div>
               <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-maroon mb-2">
                 MELIUS MAKES
@@ -276,13 +276,13 @@ export default function Home() {
             </Link>
           </AnimatedSection>
 
-          <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10">
+          <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
             {featuredProjects.slice(0, 2).map((project, i) => (
               <ProjectCard key={project.slug} project={project} index={i} sizes="(max-width: 640px) 100vw, 33vw" />
             ))}
           </div>
 
-          <AnimatedSection className="mt-10 text-center">
+          <AnimatedSection className="mt-6 text-center">
             <Link
               href="/projects"
               className="inline-flex items-center gap-3 bg-maroon text-chalk font-bold tracking-[0.06em] uppercase text-[13px] px-10 py-4 hover:bg-ink transition-colors"
