@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import AnimatedSection from "@/components/AnimatedSection"
+import ParallaxBackdrop from "@/components/ParallaxBackdrop"
+import RedWipeText from "@/components/RedWipeText"
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -20,16 +22,16 @@ export default function AboutPage() {
   return (
     <main>
       {/* ── PAGE HEADER ──────────────────────────────────────────────────── */}
-      <header className="relative pt-16 pb-28 text-center overflow-hidden">
-        <Image src="/images/backdrop-design.png" alt="" aria-hidden="true" fill priority className="object-cover" sizes="100vw" />
+      <header className="relative pt-16 pb-20 text-center overflow-hidden">
+        <ParallaxBackdrop src="/images/backdrop-design.png" />
         <div className="absolute inset-0 bg-maroon/85" />
         <div className="relative z-10">
-          <p className="text-[13px] font-bold tracking-[0.3em] uppercase text-cream/80 mb-3">
+          <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-cream/80 mb-3">
             ABOUT MELIUS
           </p>
           <h1
             className="font-display font-bold text-chalk uppercase leading-[0.95]"
-            style={{ fontSize: "clamp(44px, 9vw, 88px)", textShadow: "0 6px 30px rgba(0,0,0,0.45)" }}
+            style={{ fontSize: "clamp(32px, 6vw, 56px)", textShadow: "0 6px 30px rgba(0,0,0,0.45)" }}
           >
             CREATED TO CREATE
           </h1>
@@ -40,39 +42,57 @@ export default function AboutPage() {
       </header>
 
       {/* ── TWO PHASES ───────────────────────────────────────────────────── */}
-      <section className="bg-chalk py-12 md:py-16 px-6 md:px-10">
-        <div className="max-w-6xl mx-auto">
+      <section className="bg-chalk py-12 md:py-16 px-6 md:px-12 lg:px-16">
+        <div className="max-w-5xl mx-auto">
           <AnimatedSection>
             <h2
-              className="font-display font-bold text-ink uppercase text-center mb-12"
-              style={{ fontSize: "clamp(28px, 4vw, 44px)" }}
+              className="font-display font-bold text-ink uppercase text-center mb-10"
+              style={{ fontSize: "clamp(22px, 3vw, 32px)" }}
             >
               HOW MELIUS GROWS
             </h2>
           </AnimatedSection>
           <div className="grid md:grid-cols-2 gap-0 divide-y md:divide-y-0 md:divide-x divide-ink/10">
-            <AnimatedSection delay={0} className="py-10 md:py-0 md:pr-14">
-              <span
-                className="font-display font-bold leading-none text-ink/10"
-                style={{ fontSize: 72 }}
+            <AnimatedSection delay={0} className="py-8 md:py-0 md:pr-12">
+              <RedWipeText
+                dimClassName="font-display font-bold leading-none text-ink/10"
+                revealClassName="font-display font-bold leading-none text-maroon"
+                style={{ fontSize: 56 }}
               >
                 01
-              </span>
-              <p className="font-bold text-[15px] tracking-[0.08em] uppercase text-maroon mt-2 mb-3">CREATIVE PLATFORM</p>
-              <p className="text-[15px] leading-relaxed text-ink/60">
+              </RedWipeText>
+              <p className="mt-2 mb-3">
+                <RedWipeText
+                  dimClassName="font-bold text-[13px] tracking-[0.08em] uppercase text-ink/30"
+                  revealClassName="font-bold text-[13px] tracking-[0.08em] uppercase text-maroon"
+                  delay={0.15}
+                >
+                  CREATIVE PLATFORM
+                </RedWipeText>
+              </p>
+              <p className="text-[14px] leading-relaxed text-ink">
                 A mentorship-driven creative platform focused on training undergraduate talent through hands-on work. Students analyze brands, break down what works and what doesn&apos;t, and learn to communicate ideas clearly while developing content creation skills through structured mentorship.
               </p>
             </AnimatedSection>
 
-            <AnimatedSection delay={0.1} className="py-10 md:py-0 md:pl-14">
-              <span
-                className="font-display font-bold leading-none text-maroon/20"
-                style={{ fontSize: 72 }}
+            <AnimatedSection delay={0.1} className="py-8 md:py-0 md:pl-12">
+              <RedWipeText
+                dimClassName="font-display font-bold leading-none text-maroon/20"
+                revealClassName="font-display font-bold leading-none text-maroon"
+                style={{ fontSize: 56 }}
               >
                 02
-              </span>
-              <p className="font-bold text-[15px] tracking-[0.08em] uppercase text-maroon mt-2 mb-3">BRANDING AGENCY</p>
-              <p className="text-[15px] leading-relaxed text-ink/60">
+              </RedWipeText>
+              <p className="mt-2 mb-3">
+                <RedWipeText
+                  dimClassName="font-bold text-[13px] tracking-[0.08em] uppercase text-ink/30"
+                  revealClassName="font-bold text-[13px] tracking-[0.08em] uppercase text-maroon"
+                  delay={0.15}
+                >
+                  BRANDING AGENCY
+                </RedWipeText>
+              </p>
+              <p className="text-[14px] leading-relaxed text-ink">
                 Melius transitions into a full branding agency — channeling trained talent into visual identity, creative direction, campaign concepts, and social-first storytelling for real clients building real recognition.
               </p>
             </AnimatedSection>
@@ -81,35 +101,35 @@ export default function AboutPage() {
       </section>
 
       {/* ── FOUNDERS ─────────────────────────────────────────────────────── */}
-      <section className="bg-cream py-12 md:py-16 px-6 md:px-10">
+      <section className="bg-cream py-12 md:py-16 px-6 md:px-12 lg:px-16">
         <div className="max-w-4xl mx-auto text-center">
           <AnimatedSection>
             <h2
-              className="font-display font-bold text-ink uppercase mb-10"
-              style={{ fontSize: "clamp(28px, 4vw, 44px)" }}
+              className="font-display font-bold text-ink uppercase mb-8"
+              style={{ fontSize: "clamp(22px, 3vw, 32px)" }}
             >
               THE FOUNDERS
             </h2>
           </AnimatedSection>
 
-          <div className="grid md:grid-cols-2 gap-16 max-w-2xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 max-w-xl mx-auto">
             {[
               { name: "SWECHHA KARN", image: "/images/founders/SwechhaKarn.png" },
               { name: "NAYSA ESCOBAR", image: "/images/founders/NaysaEscobar.png" },
             ].map((founder, i) => (
-              <AnimatedSection key={founder.name} delay={i * 0.12} className="flex flex-col items-center gap-5">
-                <div className="relative w-52 h-52 rounded-full overflow-hidden border-2 border-ink/10">
+              <AnimatedSection key={founder.name} delay={i * 0.12} className="flex flex-col items-center gap-4">
+                <div className="relative w-40 h-40 rounded-full overflow-hidden border-2 border-ink/10">
                   <Image
                     src={founder.image}
                     alt={founder.name}
                     fill
                     className="object-cover object-top"
-                    sizes="208px"
+                    sizes="160px"
                   />
                 </div>
                 <div>
-                  <p className="font-display font-bold text-ink text-[22px] tracking-wide uppercase">{founder.name}</p>
-                  <p className="text-[12px] font-bold tracking-[0.15em] uppercase text-maroon mt-1">NYU ALUMNI</p>
+                  <p className="font-display font-bold text-ink text-[18px] tracking-wide uppercase">{founder.name}</p>
+                  <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon mt-1">NYU ALUMNI</p>
                 </div>
               </AnimatedSection>
             ))}

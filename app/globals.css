@@ -71,6 +71,15 @@
   to   { transform: translateX(-50%); }
 }
 
+.melius-marquee {
+  animation: melMarquee 180s linear infinite;
+}
+
+.melius-marquee:hover,
+.melius-marquee:focus-within {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .melius-marquee {
     animation-play-state: paused !important;

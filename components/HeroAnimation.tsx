@@ -16,7 +16,7 @@ export default function HeroAnimation() {
         <span
           className="font-display font-bold text-cream uppercase"
           style={{
-            fontSize: "clamp(56px, 13vw, 148px)",
+            fontSize: "clamp(40px, 8vw, 92px)",
             letterSpacing: "0.12em",
             textShadow: "0 8px 40px rgba(0,0,0,0.6)",
             lineHeight: 1,
@@ -27,8 +27,8 @@ export default function HeroAnimation() {
       </motion.div>
 
       <motion.div
-        className="mt-5 flex gap-5 justify-center flex-wrap"
-        style={{ fontSize: "clamp(12px, 2vw, 17px)", letterSpacing: "0.35em" }}
+        className="mt-4 flex gap-4 justify-center flex-wrap"
+        style={{ fontSize: "clamp(11px, 1.4vw, 13px)", letterSpacing: "0.3em" }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: prefersReduced ? 0.2 : 0.8, delay: prefersReduced ? 0 : 0.3 }}

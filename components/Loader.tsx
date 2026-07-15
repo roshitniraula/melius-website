@@ -34,7 +34,7 @@ export default function Loader({ onComplete }: LoaderProps) {
             {/* Ghost layer — faint, sets dimensions */}
             <span
               className="font-display font-bold uppercase text-chalk/10 block"
-              style={{ fontSize: "clamp(72px, 18vw, 140px)", letterSpacing: "0.12em" }}
+              style={{ fontSize: "clamp(52px, 13vw, 100px)", letterSpacing: "0.12em" }}
             >
               MELIUS
             </span>
@@ -53,7 +53,7 @@ export default function Loader({ onComplete }: LoaderProps) {
             >
               <span
                 className="font-display font-bold uppercase text-chalk block"
-                style={{ fontSize: "clamp(72px, 18vw, 140px)", letterSpacing: "0.12em" }}
+                style={{ fontSize: "clamp(52px, 13vw, 100px)", letterSpacing: "0.12em" }}
               >
                 MELIUS
               </span>

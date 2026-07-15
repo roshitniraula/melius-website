@@ -88,7 +88,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-8">
       {/* Name */}
-      <div className="flex flex-col gap-2">
+      <div className="relative flex flex-col gap-2">
         <label htmlFor="contact-name" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
           NAME *
         </label>
@@ -98,12 +98,13 @@ export default function ContactForm() {
           name="name"
           required
           placeholder="Jane Doe"
-          className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
+          className="peer bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
         />
+        <span className="pointer-events-none absolute left-0 bottom-0 h-[2px] w-full origin-left scale-x-0 bg-maroon transition-transform duration-300 peer-focus:scale-x-100" />
       </div>
 
       {/* Brand or Organization */}
-      <div className="flex flex-col gap-2">
+      <div className="relative flex flex-col gap-2">
         <label htmlFor="contact-brand" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
           BRAND OR ORGANIZATION
         </label>
@@ -112,12 +113,13 @@ export default function ContactForm() {
           type="text"
           name="brand"
           placeholder="What's the name of your brand?"
-          className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
+          className="peer bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
         />
+        <span className="pointer-events-none absolute left-0 bottom-0 h-[2px] w-full origin-left scale-x-0 bg-maroon transition-transform duration-300 peer-focus:scale-x-100" />
       </div>
 
       {/* Email */}
-      <div className="flex flex-col gap-2">
+      <div className="relative flex flex-col gap-2">
         <label htmlFor="contact-email" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
           EMAIL *
         </label>
@@ -127,8 +129,9 @@ export default function ContactForm() {
           name="email"
           required
           placeholder="jane@brand.com"
-          className="bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
+          className="peer bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
         />
+        <span className="pointer-events-none absolute left-0 bottom-0 h-[2px] w-full origin-left scale-x-0 bg-maroon transition-transform duration-300 peer-focus:scale-x-100" />
       </div>
 
       {/* Interest selector */}

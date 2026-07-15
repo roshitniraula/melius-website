@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import ContactForm from "@/components/ContactForm"
 import AnimatedSection from "@/components/AnimatedSection"
+import ParallaxBackdrop from "@/components/ParallaxBackdrop"
 
 export const metadata: Metadata = {
   title: "Let's Connect",
@@ -20,13 +20,13 @@ export default function ContactPage() {
   return (
     <main>
       {/* ── PAGE HEADER ──────────────────────────────────────────────────── */}
-      <header className="relative pt-16 pb-28 text-center overflow-hidden">
-        <Image src="/images/backdrop-design.png" alt="" aria-hidden="true" fill priority className="object-cover" sizes="100vw" />
+      <header className="relative pt-16 pb-20 text-center overflow-hidden">
+        <ParallaxBackdrop src="/images/backdrop-design.png" />
         <div className="absolute inset-0 bg-maroon/85" />
         <div className="relative z-10">
           <h1
             className="font-display font-bold text-chalk uppercase leading-[0.95]"
-            style={{ fontSize: "clamp(36px, 7vw, 60px)", textShadow: "0 6px 30px rgba(0,0,0,0.45)" }}
+            style={{ fontSize: "clamp(28px, 5vw, 44px)", textShadow: "0 6px 30px rgba(0,0,0,0.45)" }}
           >
             LET&apos;S CONNECT!
           </h1>
@@ -37,7 +37,7 @@ export default function ContactPage() {
       </header>
 
       {/* ── FORM ─────────────────────────────────────────────────────────── */}
-      <section className="bg-chalk py-12 md:py-16 px-6 md:px-10 pb-20 md:pb-28">
+      <section className="bg-chalk py-12 md:py-16 px-6 md:px-10 pb-16 md:pb-20">
         <div className="max-w-xl mx-auto">
           <AnimatedSection delay={0.05}>
             <ContactForm />

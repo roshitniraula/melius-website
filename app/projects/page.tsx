@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import AnimatedSection from "@/components/AnimatedSection"
 import ProjectsGrid from "@/components/ProjectsGrid"
+import ParallaxBackdrop from "@/components/ParallaxBackdrop"
 import { projects } from "@/data/projects"
 
 
@@ -23,16 +23,16 @@ export default function ProjectsPage() {
   return (
     <main>
       {/* ── PAGE HEADER ──────────────────────────────────────────────────── */}
-      <header className="relative pt-16 pb-28 text-center overflow-hidden">
-        <Image src="/images/backdrop-design.png" alt="" aria-hidden="true" fill priority className="object-cover" sizes="100vw" />
+      <header className="relative pt-16 pb-20 text-center overflow-hidden">
+        <ParallaxBackdrop src="/images/backdrop-design.png" />
         <div className="absolute inset-0 bg-maroon/85" />
         <div className="relative z-10">
-          <p className="text-[13px] font-bold tracking-[0.3em] uppercase text-cream/80 mb-3">
+          <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-cream/80 mb-3">
             MELIUS MAKES
           </p>
           <h1
             className="font-display font-bold text-chalk uppercase leading-[0.95]"
-            style={{ fontSize: "clamp(44px, 9vw, 88px)", textShadow: "0 6px 30px rgba(0,0,0,0.45)" }}
+            style={{ fontSize: "clamp(32px, 6vw, 56px)", textShadow: "0 6px 30px rgba(0,0,0,0.45)" }}
           >
             PROJECTS
           </h1>
@@ -46,19 +46,19 @@ export default function ProjectsPage() {
       <ProjectsGrid projects={projects} />
 
       {/* ── CTA BAND ─────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden py-16 md:py-20 px-6 text-center">
-        <Image src="/images/backdrop-design.png" alt="" aria-hidden="true" fill className="object-cover scale-125" sizes="100vw" />
+      <section className="relative overflow-hidden py-12 md:py-16 px-6 text-center">
+        <ParallaxBackdrop src="/images/backdrop-design.png" priority={false} baseScale={1.25} />
         <div className="absolute inset-0 bg-maroon/85" />
         <AnimatedSection className="relative z-10">
           <p
             className="font-display font-bold text-chalk uppercase mx-auto max-w-3xl leading-tight"
-            style={{ fontSize: "clamp(24px, 4vw, 42px)" }}
+            style={{ fontSize: "clamp(20px, 3vw, 32px)" }}
           >
             YOUR BRAND COULD BE NEXT
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-3 mt-8 bg-cream text-maroon font-bold tracking-[0.06em] uppercase text-[14px] px-10 py-4 hover:bg-chalk transition-colors"
+            className="inline-flex items-center gap-3 mt-6 bg-cream text-maroon font-bold tracking-[0.06em] uppercase text-[13px] px-8 py-3.5 hover:bg-chalk transition-colors"
           >
             CONTACT
           </Link>

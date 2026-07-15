@@ -81,19 +81,19 @@ export default function GallerySection({ images, title, coverColor }: Props) {
 
   return (
     <>
-      <section className="bg-cream px-6 md:px-10 py-16 md:py-20">
-        <div className="max-w-6xl mx-auto">
-          <AnimatedSection className="mb-10">
-            <p className="text-[12px] font-bold tracking-[0.2em] uppercase text-maroon mb-1">Gallery</p>
+      <section className="bg-cream px-6 md:px-12 lg:px-16 py-12 md:py-16">
+        <div className="max-w-5xl mx-auto">
+          <AnimatedSection className="mb-8">
+            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-maroon mb-1">Gallery</p>
             <h2
               className="font-display font-bold text-ink uppercase"
-              style={{ fontSize: "clamp(24px, 3vw, 36px)" }}
+              style={{ fontSize: "clamp(20px, 2.5vw, 30px)" }}
             >
               THE WORK
             </h2>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {images.map((img, i) => (
               <AnimatedSection key={img} delay={i * 0.06}>
                 <button
@@ -154,9 +154,9 @@ export default function GallerySection({ images, title, coverColor }: Props) {
                 key={open}
                 src={images[open]}
                 alt={`${title} — ${open + 1}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.15 }}
                 className="relative z-10 select-none"
                 style={{ maxWidth: "88vw", maxHeight: "84vh", objectFit: "contain" }}
