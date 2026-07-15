@@ -14,12 +14,32 @@ const interests = [
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle")
   const [selected, setSelected] = useState<string | null>(null)
+  const [invalid, setInvalid] = useState<{ name?: boolean; email?: boolean }>({})
+
+  function handleFieldValidity(e: React.FocusEvent<HTMLInputElement> | React.ChangeEvent<HTMLInputElement>) {
+    const field = e.currentTarget.name as "name" | "email"
+    if (e.currentTarget.validity.valid) {
+      setInvalid((prev) => ({ ...prev, [field]: false }))
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setStatus("sending")
 
     const form = e.currentTarget
+    const nameInput = form.elements.namedItem("name") as HTMLInputElement
+    const emailInput = form.elements.namedItem("email") as HTMLInputElement
+    const nameValid = nameInput.checkValidity()
+    const emailValid = emailInput.checkValidity()
+
+    if (!nameValid || !emailValid) {
+      setInvalid({ name: !nameValid, email: !emailValid })
+      ;(nameValid ? emailInput : nameInput).focus()
+      return
+    }
+
+    setStatus("sending")
+
     const data = {
       ...Object.fromEntries(new FormData(form)),
       interest: selected ?? "",
@@ -86,7 +106,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-8">
       {/* Name */}
       <div className="relative flex flex-col gap-2">
         <label htmlFor="contact-name" className="text-[11px] font-bold tracking-[0.15em] uppercase text-maroon">
@@ -98,9 +118,13 @@ export default function ContactForm() {
           name="name"
           required
           placeholder="Jane Doe"
+          aria-invalid={invalid.name || undefined}
+          onChange={handleFieldValidity}
+          onBlur={handleFieldValidity}
           className="peer bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
         />
-        <span className="pointer-events-none absolute left-0 bottom-0 h-[2px] w-full origin-left scale-x-0 bg-maroon transition-transform duration-300 peer-focus:scale-x-100" />
+        <span className={`pointer-events-none absolute left-0 bottom-0 h-[2px] w-full origin-left bg-maroon transition-transform duration-300 peer-focus:scale-x-100 ${invalid.name ? "scale-x-100" : "scale-x-0"}`} />
+        {invalid.name && <p className="text-[12px] text-maroon">Enter your name</p>}
       </div>
 
       {/* Brand or Organization */}
@@ -129,9 +153,13 @@ export default function ContactForm() {
           name="email"
           required
           placeholder="jane@brand.com"
+          aria-invalid={invalid.email || undefined}
+          onChange={handleFieldValidity}
+          onBlur={handleFieldValidity}
           className="peer bg-transparent border-b border-ink/20 focus:border-maroon pb-3 text-[15px] text-ink placeholder:text-ink/25 outline-none transition-colors"
         />
-        <span className="pointer-events-none absolute left-0 bottom-0 h-[2px] w-full origin-left scale-x-0 bg-maroon transition-transform duration-300 peer-focus:scale-x-100" />
+        <span className={`pointer-events-none absolute left-0 bottom-0 h-[2px] w-full origin-left bg-maroon transition-transform duration-300 peer-focus:scale-x-100 ${invalid.email ? "scale-x-100" : "scale-x-0"}`} />
+        {invalid.email && <p className="text-[12px] text-maroon">Enter a valid email</p>}
       </div>
 
       {/* Interest selector */}

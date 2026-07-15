@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { motion, useReducedMotion } from "framer-motion"
+import { motion, useMotionValue, useReducedMotion } from "framer-motion"
 import type { Project } from "@/data/projects"
 
 interface Props {
@@ -14,6 +14,15 @@ interface Props {
 
 export default function ProjectCard({ project, index = 0, large = false, sizes = "(max-width: 768px) 100vw, 50vw" }: Props) {
   const prefersReduced = useReducedMotion()
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect()
+    mouseX.set(e.clientX - rect.left)
+    mouseY.set(e.clientY - rect.top)
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: prefersReduced ? 0 : 24 }}
@@ -24,7 +33,8 @@ export default function ProjectCard({ project, index = 0, large = false, sizes =
       <Link href={`/projects/${project.slug}`} className="group block transition-transform duration-300 hover:-translate-y-1">
         {/* Image / Placeholder */}
         <div
-          className={`relative overflow-hidden mb-5 ${large ? "aspect-[3/4]" : "aspect-[3/4]"} transition-shadow duration-300 group-hover:shadow-xl`}
+          onMouseMove={handleMouseMove}
+          className={`relative overflow-hidden mb-5 md:cursor-none ${large ? "aspect-[3/4]" : "aspect-[3/4]"} transition-shadow duration-300 group-hover:shadow-xl`}
           style={{ backgroundColor: project.coverColor }}
         >
           {project.badge && (
@@ -53,12 +63,15 @@ export default function ProjectCard({ project, index = 0, large = false, sizes =
           {/* Hover tint */}
           <div className="absolute inset-0 bg-maroon/0 group-hover:bg-maroon/15 transition-colors duration-400" />
 
-          {/* Arrow indicator */}
-          <div className="absolute bottom-3 right-3 w-7 h-7 bg-chalk rounded-full flex items-center justify-center opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-            <svg width="11" height="11" viewBox="0 0 13 13" fill="none">
-              <path d="M1 12L12 1M12 1H4.5M12 1V8.5" stroke="#5E0D1C" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </div>
+          {/* Cursor-follow VIEW label — desktop hover only */}
+          <motion.div
+            className="hidden md:flex absolute top-0 left-0 items-center justify-center pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+            style={{ x: mouseX, y: mouseY, translateX: "-50%", translateY: "-50%" }}
+          >
+            <span className="bg-chalk text-maroon text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1.5 rounded-full whitespace-nowrap">
+              [ VIEW ]
+            </span>
+          </motion.div>
         </div>
 
         {/* Info */}

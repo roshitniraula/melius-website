@@ -38,7 +38,7 @@ export default function ProjectsPage() {
           </h1>
         </div>
         <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute bottom-0 left-0 w-full z-10" style={{ height: 64 }}>
-          <path d="M0,46 C320,86 1040,6 1440,40 L1440,80 L0,80 Z" fill="#F0E9E1" />
+          <path d="M0,46 C320,86 1040,6 1440,40 L1440,80 L0,80 Z" fill="#FFFFFF" />
         </svg>
       </header>
 

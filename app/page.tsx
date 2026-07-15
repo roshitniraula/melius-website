@@ -4,19 +4,14 @@ import HeroAnimation from "@/components/HeroAnimation"
 import ProjectCard from "@/components/ProjectCard"
 import AnimatedSection from "@/components/AnimatedSection"
 import ParallaxBackdrop from "@/components/ParallaxBackdrop"
+import WipeText from "@/components/WipeText"
 import { projects } from "@/data/projects"
+import { services } from "@/data/services"
 
 const selectedSlugs = ["colombian-green", "joyride"]
 const selectedWork = selectedSlugs
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is (typeof projects)[number] => Boolean(p))
-
-const services = [
-  { title: "Brand Strategy", description: "Positioning, messaging, and the foundations that shape perception." },
-  { title: "Creative Direction", description: "Campaign concepts, visual systems, and content direction." },
-  { title: "Content", description: "Social-first content built for modern platforms and audiences." },
-  { title: "Brand Audits", description: "Honest analysis of what's working, what's not, and where opportunity exists." },
-]
 
 export default function Home() {
   return (
@@ -34,15 +29,15 @@ export default function Home() {
           className="absolute bottom-0 left-0 w-full z-10"
           style={{ height: 64 }}
         >
-          <path d="M0,46 C320,86 1040,6 1440,40 L1440,80 L0,80 Z" fill="#FEFEFE" />
+          <path d="M0,46 C320,86 1040,6 1440,40 L1440,80 L0,80 Z" fill="#FFFFFF" />
         </svg>
       </section>
 
       {/* ── INTRO: HEADLINE + VIDEO ───────────────────────────────────────── */}
-      <section className="relative z-10 bg-chalk pt-4 pb-10 px-6 md:px-12 lg:px-16">
+      <section className="relative bg-chalk pt-4 pb-10 px-6 md:px-12 lg:px-16">
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <AnimatedSection delay={0.12} className="flex justify-center">
-            {/* Phone mockup — tilted, overlaps hero above */}
+          <AnimatedSection delay={0.12} className="relative z-20 flex justify-center">
+            {/* Phone mockup — tilted, sits slightly on top of the pillars section below */}
             <div style={{ transform: "rotate(-8deg)", width: 270, position: "relative", marginTop: "-100px" }}>
               {/* Shell */}
               <div style={{ background: "#0d0d0d", borderRadius: "2.8rem", padding: 10, border: "1px solid rgba(255,255,255,0.07)", boxShadow: "0 40px 100px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.3)" }}>
@@ -94,7 +89,7 @@ export default function Home() {
       </section>
 
       {/* ── SERVICES / THREE PILLARS ──────────────────────────────────────── */}
-      <section className="relative overflow-hidden -mt-6 py-10 md:py-12 px-6 md:px-12 lg:px-16">
+      <section className="relative overflow-hidden md:-mt-[55px] md:pt-[55px] py-10 md:py-12 px-6 md:px-12 lg:px-16">
         <Image src="/images/belowvideo.png" alt="" aria-hidden="true" fill className="object-cover blur-[2px] scale-105" sizes="100vw" />
         <div className="absolute inset-0 bg-black/70" />
         <div className="relative z-10 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 items-center">
@@ -159,8 +154,8 @@ export default function Home() {
 
       {/* ── ABOUT TEASER ──────────────────────────────────────────────────── */}
       <section className="bg-chalk py-12 md:py-16 px-6 md:px-12 lg:px-16">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-start">
-          <AnimatedSection>
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-stretch">
+          <AnimatedSection className="flex flex-col">
             <p className="font-display font-bold text-[18px] tracking-[0.06em] uppercase text-ink mb-1">
               ABOUT MELIUS
             </p>
@@ -171,26 +166,26 @@ export default function Home() {
               CREATED TO CREATE
             </h2>
             <p className="text-[15px] leading-relaxed text-ink/75 mb-4 max-w-lg">
-              Founded by NYU alumni, Melius is a branding studio exploring the intersection of marketing, culture, and creativity.
+              Founded by NYU alumni, <span className="font-bold text-maroon">Melius is a branding studio</span> exploring the intersection of marketing, culture, and creativity.
             </p>
             <p className="text-[15px] leading-relaxed text-ink/75 mb-4 max-w-lg">
-              We started with a simple belief: the strongest brands aren&apos;t always the loudest. They&apos;re the ones people remember. The logo on a package, the color of a storefront, the campaign people keep sharing weeks later. Those details shape how a brand lives in someone&apos;s mind.
+              We started with a simple belief: <span className="font-bold text-maroon">the strongest brands aren&apos;t always the loudest</span>. They&apos;re the ones people remember. The logo on a package, the color of a storefront, the campaign people keep sharing weeks later. Those <span className="font-bold text-maroon">details shape how a brand lives</span> in someone&apos;s mind.
             </p>
             <p className="text-[15px] leading-relaxed text-ink/75 mb-7 max-w-lg">
-              Today, Melius combines strategy, content, and creative thinking to help brands build recognition. Along the way, we create original concepts, analyze the brands shaping culture, and explore what makes people pay attention in the first place.
+              Today, Melius combines strategy, content, and creative thinking to help brands build recognition. Along the way, <span className="font-bold text-maroon">we create</span> original concepts, <span className="font-bold text-maroon">analyze</span> the brands shaping culture, and <span className="font-bold text-maroon">explore</span> what makes people pay attention in the first place.
             </p>
             <Link
               href="/about"
-              className="group font-bold tracking-[0.06em] uppercase text-[13px] text-maroon border-b-2 border-maroon pb-0.5 hover:text-ink hover:border-ink transition-colors"
+              className="group font-bold tracking-[0.06em] uppercase text-[13px] text-maroon border-b-2 border-maroon pb-0.5 hover:text-ink hover:border-ink transition-colors self-start"
             >
               READ OUR STORY <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
             </Link>
           </AnimatedSection>
 
-          <AnimatedSection delay={0.15}>
-            <div className="relative aspect-[4/5] overflow-hidden w-full">
+          <AnimatedSection delay={0.15} className="h-full">
+            <div className="relative overflow-hidden w-full h-full min-h-[320px]">
               <Image
-                src="/images/about-section.png"
+                src="/images/about-section-crop.png"
                 alt="Melius studio"
                 fill
                 className="object-cover"
@@ -225,27 +220,16 @@ export default function Home() {
       {/* ── SELECTED PROJECTS ─────────────────────────────────────────────── */}
       <section className="bg-chalk py-10 md:py-14 px-6 md:px-12 lg:px-16">
         <div className="max-w-5xl mx-auto">
-          <AnimatedSection className="flex items-end justify-between mb-6">
-            <div>
-              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-maroon mb-2">
-                MELIUS MAKES
-              </p>
-              <h2
-                className="font-display font-bold text-ink uppercase"
-                style={{ fontSize: "clamp(22px, 3vw, 32px)" }}
-              >
-                SELECTED WORK
-              </h2>
-            </div>
-            <Link
-              href="/projects"
-              className="group hidden md:flex items-center gap-2 text-[11px] font-bold tracking-[0.15em] uppercase text-ink/40 hover:text-maroon transition-colors"
+          <AnimatedSection className="mb-6">
+            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-maroon mb-2">
+              MELIUS MAKES
+            </p>
+            <h2
+              className="font-display font-bold text-ink uppercase"
+              style={{ fontSize: "clamp(22px, 3vw, 32px)" }}
             >
-              All projects
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <path d="M1 11L11 1M11 1H4.5M11 1V8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-            </Link>
+              SELECTED WORK
+            </h2>
           </AnimatedSection>
 
           <div className="grid grid-cols-2 gap-5 md:gap-6 max-w-2xl mx-auto">
@@ -282,7 +266,14 @@ export default function Home() {
             {services.map((s, i) => (
               <AnimatedSection key={s.title} delay={i * 0.06}>
                 <div className="border-t border-ink/10 py-5">
-                  <p className="font-display font-bold text-[16px] text-ink uppercase mb-1">{s.title}</p>
+                  <p className="mb-1">
+                    <WipeText
+                      dimClassName="font-display font-bold text-[16px] text-ink/30 uppercase"
+                      revealClassName="font-display font-bold text-[16px] text-ink uppercase"
+                    >
+                      {s.title}
+                    </WipeText>
+                  </p>
                   <p className="text-[13px] text-ink/50 leading-relaxed max-w-xl">{s.description}</p>
                 </div>
               </AnimatedSection>

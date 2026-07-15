@@ -12,10 +12,10 @@ interface Props {
 }
 
 // Renders the text twice, stacked: a dim base layer (always visible, sets
-// layout size) and a red layer clipped to nothing. On first scroll into
-// view, the red layer wipes in left-to-right and — because viewport.once is
-// true — never resets, so it stays locked in on scroll-back-up.
-export default function RedWipeText({ children, dimClassName, revealClassName, style, delay = 0 }: Props) {
+// layout size) and a reveal layer clipped to nothing. On first scroll into
+// view, the reveal layer wipes in left-to-right and — because viewport.once
+// is true — never resets, so it stays locked in on scroll-back-up.
+export default function WipeText({ children, dimClassName, revealClassName, style, delay = 0 }: Props) {
   const prefersReduced = useReducedMotion()
 
   return (

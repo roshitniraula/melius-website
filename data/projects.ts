@@ -51,7 +51,7 @@ export const projects: Project[] = [
   {
     slug: "colombian-green",
     title: "Colombian Green",
-    tagline: "A taste of Colombia. Passionfruit for taste. Lime for the forest and vibes.",
+    tagline: "A taste of Colombia.",
     category: "Visual Identity",
     year: "2026",
     description:

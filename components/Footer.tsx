@@ -1,9 +1,11 @@
 import Link from "next/link"
+import CitySkyline from "@/components/CitySkyline"
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-chalk py-12 px-6 md:px-10">
-      <div className="max-w-5xl mx-auto">
+    <footer className="relative overflow-hidden bg-ink text-chalk py-12 px-6 md:px-10">
+      <CitySkyline />
+      <div className="relative z-10 max-w-5xl mx-auto">
         {/* Three-column row */}
         <div className="grid grid-cols-1 md:grid-cols-3 items-end gap-8 border-b border-chalk/10 pb-8 mb-6">
           {/* Studio info */}

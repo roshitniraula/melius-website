@@ -2,14 +2,14 @@
 
 /* ─── MELIUS Brand Colors ────────────────────────────────────────────────────
  * Primary:   Maroon  #5E0D1C
- * Base:      Chalk   #FEFEFE
+ * Base:      Chalk   #FFFFFF
  * Base warm: Cream   #F0E9E1
  * Contrast:  Ink     #000000
  * ─────────────────────────────────────────────────────────────────────────── */
 @theme {
   --color-maroon: #5E0D1C;
   --color-cream: #F0E9E1;
-  --color-chalk: #FEFEFE;
+  --color-chalk: #FFFFFF;
   --color-ink: #000000;
 }
 
@@ -98,7 +98,7 @@ html {
 }
 
 body {
-  background-color: #FEFEFE;
+  background-color: #FFFFFF;
   color: #000000;
   font-family: 'Canva Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
