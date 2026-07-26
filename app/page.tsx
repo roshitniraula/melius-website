@@ -35,10 +35,10 @@ export default function Home() {
 
       {/* ── INTRO: HEADLINE + VIDEO ───────────────────────────────────────── */}
       <section className="relative bg-chalk pt-4 pb-10 px-6 md:px-12 lg:px-16">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div className="max-w-[min(90vw,1280px)] mx-auto grid md:grid-cols-2 gap-12 items-center">
           <AnimatedSection delay={0.12} className="relative z-20 flex justify-center">
             {/* Phone mockup — tilted, sits slightly on top of the pillars section below */}
-            <div style={{ transform: "rotate(-8deg)", width: 270, position: "relative", marginTop: "-100px" }}>
+            <div style={{ transform: "rotate(-8deg)", width: "clamp(220px, 20vw, 320px)", position: "relative", marginTop: "-100px" }}>
               {/* Shell */}
               <div style={{ background: "#0d0d0d", borderRadius: "2.8rem", padding: 10, border: "1px solid rgba(255,255,255,0.07)", boxShadow: "0 40px 100px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.3)" }}>
                 {/* Screen */}
