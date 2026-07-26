@@ -20,20 +20,23 @@ export async function POST(request: NextRequest) {
       // To activate:
       //   1. npm install resend
       //   2. Add RESEND_API_KEY to .env.local and Vercel environment variables
-      //   3. Uncomment the Resend block below and remove this early return
       return NextResponse.json({ error: "Email service not configured" }, { status: 503 })
     }
 
-    // --- Resend (uncomment once RESEND_API_KEY is set) ---
-    // const { Resend } = await import("resend")
-    // const resend = new Resend(process.env.RESEND_API_KEY)
-    // await resend.emails.send({
-    //   from: "Melius Website <noreply@meliusbranding.com>",
-    //   to: "hello@meliusbranding.com",
-    //   replyTo: email,
-    //   subject: `New inquiry from ${name}${brand ? ` (${brand})` : ""}`,
-    //   text: `Name: ${name}\nEmail: ${email}${brand ? `\nBrand: ${brand}` : ""}\n\nMessage:\n${message}`,
-    // })
+    const { Resend } = await import("resend")
+    const resend = new Resend(process.env.RESEND_API_KEY)
+    const { error } = await resend.emails.send({
+      from: "Melius Website <noreply@meliusbranding.com>",
+      to: "sk9533@nyu.edu",
+      replyTo: email,
+      subject: `New inquiry from ${name}${brand ? ` (${brand})` : ""}`,
+      text: `Name: ${name}\nEmail: ${email}${brand ? `\nBrand: ${brand}` : ""}\n\nMessage:\n${message}`,
+    })
+
+    if (error) {
+      console.error("Resend send failed:", error)
+      return NextResponse.json({ error: "Email service error" }, { status: 502 })
+    }
 
     return NextResponse.json({ ok: true })
   } catch {
